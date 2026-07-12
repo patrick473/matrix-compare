@@ -1,0 +1,12 @@
+@if (open) {
+  <div class="backdrop" (click)="cancel()">
+    <div class="dialog" (click)="$event.stopPropagation()">
+      <h3>Reset Board?</h3>
+      <p>This will permanently delete all criteria, items, and cell values. This action cannot be undone.</p>
+      <div class="actions">
+        <button class="cancel-btn" (click)="cancel()">Cancel</button>
+        <button class="confirm-btn" (click)="confirm()">Reset</button>
+      </div>
+    </div>
+  </div>
+}

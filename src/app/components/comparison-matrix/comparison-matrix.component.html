@@ -1,0 +1,85 @@
+@if (state$ | async; as state) {
+  <div class="matrix-wrapper">
+    <div class="toolbar">
+      <button (click)="toggleOrientation(state)">
+        Orientation: {{ state.orientation === 'items-as-rows' ? 'Items as Rows' : 'Items as Columns' }}
+      </button>
+    </div>
+
+    @if (state.criteria.length === 0 || state.items.length === 0) {
+      <p class="empty-hint">Add at least one criterion and one item to see the comparison matrix.</p>
+    } @else {
+      <div class="table-scroll">
+        @if (state.orientation === 'items-as-rows') {
+          <!-- Items as rows, criteria as columns -->
+          <table>
+            <thead>
+              <tr>
+                <th class="corner">Item \ Criterion</th>
+                @for (c of state.criteria; track c.id) {
+                  <th>{{ c.label }}<br/><small>{{ c.type }}</small></th>
+                }
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of state.items; track item.id) {
+                <tr>
+                  <td class="row-header">{{ item.label }}</td>
+                  @for (c of state.criteria; track c.id) {
+                    <td>
+                      @if (c.type === 'boolean') {
+                        <input type="checkbox"
+                          [ngModel]="item.cells[c.id] === 'true'"
+                          (ngModelChange)="setCell(item.id, c.id, $event ? 'true' : 'false')" />
+                      } @else {
+                        <input
+                          [type]="c.type === 'number' ? 'number' : 'text'"
+                          [ngModel]="item.cells[c.id] ?? ''"
+                          (ngModelChange)="setCell(item.id, c.id, $event)"
+                          class="cell-input" />
+                      }
+                    </td>
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+        } @else {
+          <!-- Items as columns, criteria as rows -->
+          <table>
+            <thead>
+              <tr>
+                <th class="corner">Criterion \ Item</th>
+                @for (item of state.items; track item.id) {
+                  <th>{{ item.label }}</th>
+                }
+              </tr>
+            </thead>
+            <tbody>
+              @for (c of state.criteria; track c.id) {
+                <tr>
+                  <td class="row-header">{{ c.label }}<br/><small>{{ c.type }}</small></td>
+                  @for (item of state.items; track item.id) {
+                    <td>
+                      @if (c.type === 'boolean') {
+                        <input type="checkbox"
+                          [ngModel]="item.cells[c.id] === 'true'"
+                          (ngModelChange)="setCell(item.id, c.id, $event ? 'true' : 'false')" />
+                      } @else {
+                        <input
+                          [type]="c.type === 'number' ? 'number' : 'text'"
+                          [ngModel]="item.cells[c.id] ?? ''"
+                          (ngModelChange)="setCell(item.id, c.id, $event)"
+                          class="cell-input" />
+                      }
+                    </td>
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+        }
+      </div>
+    }
+  </div>
+}

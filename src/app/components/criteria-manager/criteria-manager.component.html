@@ -1,0 +1,30 @@
+<section class="manager-panel">
+  <h2>Criteria</h2>
+  <div class="add-row">
+    <input [(ngModel)]="newLabel" placeholder="Criterion label" (keyup.enter)="add()" />
+    <select [(ngModel)]="newType">
+      <option value="text">Text</option>
+      <option value="number">Number</option>
+      <option value="boolean">Boolean</option>
+    </select>
+    <button (click)="add()" [disabled]="!newLabel.trim()">Add</button>
+  </div>
+  <ul>
+    @for (c of criteria(); track c.id; let i = $index) {
+      <li class="item-row">
+        <input [(ngModel)]="c.label" (blur)="rename(c)" class="inline-edit" />
+        <select [ngModel]="c.type" (ngModelChange)="setType(c, $event)">
+          <option value="text">Text</option>
+          <option value="number">Number</option>
+          <option value="boolean">Boolean</option>
+        </select>
+        <button (click)="move(i, i - 1)" [disabled]="i === 0" title="Move up">▲</button>
+        <button (click)="move(i, i + 1)" [disabled]="i === criteria().length - 1" title="Move down">▼</button>
+        <button class="delete-btn" (click)="delete(c.id)" title="Delete">✕</button>
+      </li>
+    }
+    @empty {
+      <li class="empty">No criteria yet. Add one above.</li>
+    }
+  </ul>
+</section>
