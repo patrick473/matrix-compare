@@ -1,0 +1,17 @@
+<header>
+  <h1>Matrix Compare</h1>
+  <button class="reset-trigger" (click)="openReset()">Reset Board</button>
+</header>
+
+<main>
+  <div class="sidebar">
+    <app-criteria-manager />
+    <hr />
+    <app-item-manager />
+  </div>
+  <div class="content">
+    <app-comparison-matrix />
+  </div>
+</main>
+
+<app-reset-dialog />
