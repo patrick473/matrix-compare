@@ -9,7 +9,7 @@ import { MatrixState } from '../../models/matrix.model';
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './comparison-matrix.component.html',
-  styleUrls: ['./comparison-matrix.component.css'],
+  styleUrls: ['./comparison-matrix.component.scss'],
 })
 export class ComparisonMatrixComponent {
   private svc = inject(MatrixStateService);

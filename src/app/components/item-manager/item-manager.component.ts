@@ -9,7 +9,7 @@ import { Item } from '../../models/matrix.model';
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './item-manager.component.html',
-  styleUrls: ['./item-manager.component.css'],
+  styleUrls: ['./item-manager.component.scss'],
 })
 export class ItemManagerComponent {
   private svc = inject(MatrixStateService);

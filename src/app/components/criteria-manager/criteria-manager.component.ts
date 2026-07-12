@@ -9,7 +9,7 @@ import { Criterion, CellType } from '../../models/matrix.model';
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './criteria-manager.component.html',
-  styleUrls: ['./criteria-manager.component.css'],
+  styleUrls: ['./criteria-manager.component.scss'],
 })
 export class CriteriaManagerComponent {
   private svc = inject(MatrixStateService);

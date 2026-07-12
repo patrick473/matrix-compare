@@ -7,7 +7,7 @@ import { MatrixStateService } from '../../services/matrix-state.service';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './reset-dialog.component.html',
-  styleUrls: ['./reset-dialog.component.css'],
+  styleUrls: ['./reset-dialog.component.scss'],
 })
 export class ResetDialogComponent {
   private svc = inject(MatrixStateService);
