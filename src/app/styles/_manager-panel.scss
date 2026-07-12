@@ -1,0 +1,188 @@
+// ─── Shared manager panel styles ─────────────────────────────────────────────
+// Pulled into both criteria-manager and item-manager
+
+.manager-panel {
+  padding: var(--space-md) var(--space-lg);
+
+  @media (max-width: 480px) {
+    padding: var(--space-md);
+  }
+}
+
+// ─── Section heading ──────────────────────────────────────────────────────────
+h2 {
+  margin-bottom: var(--space-md);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+}
+
+// ─── Add-row form ─────────────────────────────────────────────────────────────
+.add-row {
+  display: flex;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  flex-wrap: wrap;
+
+  input,
+  select {
+    height: 36px;
+    padding: 0 var(--space-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+    color: var(--color-text);
+    background: var(--color-surface);
+    transition: border-color 0.12s ease, box-shadow 0.12s ease;
+
+    &:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+  }
+
+  input {
+    flex: 1;
+    min-width: 120px;
+  }
+
+  select {
+    // Keep natural width
+    padding-right: 28px;
+    appearance: auto;
+  }
+
+  button {
+    height: 36px;
+    min-width: 44px;             // touch target
+    padding: 0 var(--space-md);
+    background: var(--color-primary);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, box-shadow 0.15s ease;
+
+    &:hover:not(:disabled) {
+      background: var(--color-primary-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+  }
+}
+
+// ─── List ─────────────────────────────────────────────────────────────────────
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+// ─── Item row ─────────────────────────────────────────────────────────────────
+.item-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--color-border-light);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+// ─── Inline edit ─────────────────────────────────────────────────────────────
+.inline-edit {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 0 var(--space-sm);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  background: transparent;
+  transition: border-color 0.12s ease, background 0.12s ease;
+
+  &:hover {
+    border-color: var(--color-border);
+    background: var(--color-bg);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    background: var(--color-surface);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+  }
+}
+
+// ─── Small row buttons (move up/down, delete) ─────────────────────────────────
+.delete-btn,
+button[title='Move up'],
+button[title='Move down'] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;        // >= 32 inline, full 44px tap area via padding trick
+  min-width: 32px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+
+  &:hover:not(:disabled) {
+    background: var(--color-bg);
+    color: var(--color-text);
+    border-color: var(--color-primary-light);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+}
+
+.delete-btn {
+  border-color: transparent;
+  color: var(--color-danger);
+
+  &:hover:not(:disabled) {
+    background: rgba(220, 38, 38, 0.08);
+    color: var(--color-danger-dark);
+    border-color: rgba(220, 38, 38, 0.2);
+  }
+}
+
+// ─── Empty state ──────────────────────────────────────────────────────────────
+.empty {
+  color: var(--color-text-light);
+  font-size: var(--font-size-sm);
+  font-style: italic;
+  padding: var(--space-md) 0;
+}

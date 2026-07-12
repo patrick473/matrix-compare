@@ -1,74 +1,163 @@
+// ─── Matrix wrapper ───────────────────────────────────────────────────────────
 .matrix-wrapper {
-  padding: 12px;
+  padding: var(--space-lg);
+
+  @media (max-width: 480px) {
+    padding: var(--space-md);
+  }
 }
 
+// ─── Toolbar ──────────────────────────────────────────────────────────────────
 .toolbar {
-  margin-bottom: 12px;
+  margin-bottom: var(--space-md);
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    min-width: 44px;               // touch target
+    padding: 0 var(--space-md);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+
+    &:hover {
+      background: var(--color-bg);
+      border-color: var(--color-primary-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+  }
 }
 
-.toolbar button {
-  padding: 6px 14px;
-  cursor: pointer;
-  background: #f0f0f0;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-}
-
-.toolbar button:hover {
-  background: #e0e0e0;
-}
-
+// ─── Table scroll container ────────────────────────────────────────────────────
 .table-scroll {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
 }
 
+// ─── Table ────────────────────────────────────────────────────────────────────
 table {
   border-collapse: collapse;
   min-width: 100%;
+  background: var(--color-surface);
 }
 
 th,
 td {
-  border: 1px solid #ddd;
-  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  padding: 10px 14px;
   text-align: left;
+  font-size: var(--font-size-sm);
+  line-height: 1.4;
   white-space: nowrap;
 }
 
 th {
-  background: #f7f7f7;
+  background: var(--color-bg);
   font-weight: 600;
+  color: var(--color-text);
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+
+  small {
+    display: block;
+    font-weight: 400;
+    color: var(--color-text-muted);
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: var(--font-size-xs);
+    margin-top: 2px;
+  }
 }
 
 th.corner {
-  background: #eee;
+  background: var(--color-border-light);
+  color: var(--color-text-muted);
 }
 
+// ─── Row header cell ──────────────────────────────────────────────────────────
 .row-header {
-  font-weight: 500;
-  background: #fafafa;
+  font-weight: 600;
+  background: var(--color-bg);
+  color: var(--color-text);
+  white-space: nowrap;
+
+  small {
+    display: block;
+    font-weight: 400;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+  }
 }
 
+// ─── Alternating row color ────────────────────────────────────────────────────
+tbody tr:nth-child(even) {
+  background: rgba(248, 250, 252, 0.6);
+}
+
+tbody tr:hover {
+  background: rgba(79, 70, 229, 0.04);
+}
+
+// ─── Cell inputs ──────────────────────────────────────────────────────────────
 .cell-input {
+  display: block;
   width: 100%;
-  min-width: 80px;
-  border: none;
+  min-width: 90px;
+  border: 1px solid transparent;
   background: transparent;
-  padding: 2px 4px;
+  padding: 4px 6px;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  transition: border-color 0.12s ease, background 0.12s ease;
+
+  &:hover {
+    border-color: var(--color-border);
+    background: var(--color-surface);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    background: var(--color-surface);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+  }
 }
 
-.cell-input:focus {
-  outline: 1px solid #999;
-  border-radius: 2px;
+// Checkbox: center + touch-friendly
+td input[type='checkbox'] {
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: 0 auto;
+  cursor: pointer;
+  accent-color: var(--color-primary);
 }
 
+// ─── Empty hint ───────────────────────────────────────────────────────────────
 .empty-hint {
-  color: #888;
+  color: var(--color-text-muted);
   font-style: italic;
-  padding: 20px 0;
-}
-
-small {
-  font-weight: 400;
-  color: #888;
+  font-size: var(--font-size-sm);
+  padding: var(--space-xl) var(--space-lg);
+  text-align: center;
 }
