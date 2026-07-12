@@ -1,13 +1,27 @@
 @if (state$ | async; as state) {
   <div class="matrix-wrapper">
     <div class="toolbar">
-      <button (click)="toggleOrientation(state)">
-        Orientation: {{ state.orientation === 'items-as-rows' ? 'Items as Rows' : 'Items as Columns' }}
+      <button class="btn-orientation" (click)="toggleOrientation(state)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="3" width="8" height="18" rx="1"/>
+          <rect x="13" y="3" width="8" height="18" rx="1"/>
+        </svg>
+        {{ state.orientation === 'items-as-rows' ? 'Items as rows' : 'Items as columns' }}
       </button>
     </div>
 
     @if (state.criteria.length === 0 || state.items.length === 0) {
-      <p class="empty-hint">Add at least one criterion and one item to see the comparison matrix.</p>
+      <div class="empty-hint">
+        <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M9 17H7A5 5 0 0 1 7 7h2"/>
+          <path d="M15 7h2a5 5 0 1 1 0 10h-2"/>
+          <line x1="8" y1="12" x2="16" y2="12"/>
+        </svg>
+        <div>
+          <strong>Nothing to compare yet</strong>
+          Add at least one criterion and one item using the sidebar to see the comparison matrix.
+        </div>
+      </div>
     } @else {
       <div class="table-scroll">
         @if (state.orientation === 'items-as-rows') {

@@ -1,74 +1,176 @@
 .matrix-wrapper {
-  padding: 12px;
+  padding: var(--space-5) var(--space-4);
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
+/* Toolbar */
 .toolbar {
-  margin-bottom: 12px;
+  margin-bottom: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
 }
 
-.toolbar button {
-  padding: 6px 14px;
-  cursor: pointer;
-  background: #f0f0f0;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+.btn-orientation {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  min-height: var(--tap-target);
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  color: var(--color-text);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  box-shadow: var(--shadow-sm);
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+
+  svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    background: var(--color-surface-alt);
+    border-color: #cbd5e1;
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgb(79 70 229 / 0.4);
+    outline-offset: 2px;
+  }
 }
 
-.toolbar button:hover {
-  background: #e0e0e0;
+/* Empty state */
+.empty-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-8);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-base);
+  text-align: center;
+  flex: 1;
+
+  .empty-icon {
+    width: 48px;
+    height: 48px;
+    color: var(--color-text-subtle);
+  }
+
+  strong {
+    display: block;
+    color: var(--color-text);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    margin-bottom: var(--space-1);
+  }
 }
 
+/* Table scroll container */
 .table-scroll {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  background: var(--color-surface);
 }
 
 table {
   border-collapse: collapse;
-  min-width: 100%;
+  width: 100%;
+  min-width: max-content;
+  font-size: var(--font-size-sm);
 }
 
 th,
 td {
-  border: 1px solid #ddd;
-  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  padding: var(--space-3) var(--space-4);
   text-align: left;
-  white-space: nowrap;
+  vertical-align: middle;
 }
 
-th {
-  background: #f7f7f7;
-  font-weight: 600;
+thead th {
+  background: var(--color-surface-alt);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 1;
 }
 
 th.corner {
-  background: #eee;
+  background: var(--color-bg);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .row-header {
-  font-weight: 500;
-  background: #fafafa;
+  font-weight: var(--font-weight-medium);
+  background: var(--color-surface-alt);
+  white-space: nowrap;
 }
 
+tbody tr:hover td {
+  background: var(--color-primary-light);
+}
+
+tbody tr:hover .row-header {
+  background: #e0e7ff;
+}
+
+/* Cell inputs */
 .cell-input {
   width: 100%;
-  min-width: 80px;
-  border: none;
+  min-width: 90px;
+  border: 1.5px solid transparent;
   background: transparent;
-  padding: 2px 4px;
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+  min-height: 32px;
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-border-focus);
+    background: var(--color-primary-light);
+    box-shadow: 0 0 0 3px rgb(79 70 229 / 0.12);
+  }
 }
 
-.cell-input:focus {
-  outline: 1px solid #999;
-  border-radius: 2px;
+/* Checkbox cells */
+td input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: var(--color-primary);
 }
 
-.empty-hint {
-  color: #888;
-  font-style: italic;
-  padding: 20px 0;
-}
-
+/* Criterion type badge */
 small {
-  font-weight: 400;
-  color: #888;
+  display: inline-block;
+  margin-top: var(--space-1);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-normal);
+  color: var(--color-text-muted);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 9999px;
+  padding: 1px 6px;
+  text-transform: capitalize;
 }

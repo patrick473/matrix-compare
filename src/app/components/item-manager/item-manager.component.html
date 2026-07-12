@@ -8,7 +8,7 @@
     @for (item of items(); track item.id) {
       <li class="item-row">
         <input [(ngModel)]="item.label" (blur)="rename(item)" class="inline-edit" />
-        <button class="delete-btn" (click)="delete(item.id)" title="Delete">✕</button>
+        <button class="icon-btn delete-btn" (click)="delete(item.id)" title="Delete" aria-label="Delete item">✕</button>
       </li>
     }
     @empty {

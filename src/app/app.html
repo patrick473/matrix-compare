@@ -1,17 +1,53 @@
-<header>
-  <h1>Matrix Compare</h1>
-  <button class="reset-trigger" (click)="openReset()">Reset Board</button>
+<header class="app-header">
+  <div class="header-left">
+    <button
+      class="hamburger"
+      (click)="toggleSidebar()"
+      [attr.aria-expanded]="sidebarOpen()"
+      aria-label="Toggle sidebar"
+      aria-controls="app-sidebar">
+      <span class="hamburger-icon" [class.open]="sidebarOpen()">
+        <span></span><span></span><span></span>
+      </span>
+    </button>
+    <div class="brand">
+      <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1"/>
+        <rect x="14" y="3" width="7" height="7" rx="1"/>
+        <rect x="3" y="14" width="7" height="7" rx="1"/>
+        <rect x="14" y="14" width="7" height="7" rx="1"/>
+      </svg>
+      <h1>Matrix Compare</h1>
+    </div>
+  </div>
+  <button class="btn-reset" (click)="openReset()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+      <path d="M3 3v5h5"/>
+    </svg>
+    Reset
+  </button>
 </header>
 
-<main>
-  <div class="sidebar">
+<!-- Mobile overlay -->
+@if (sidebarOpen()) {
+  <div class="sidebar-overlay" (click)="closeSidebar()" aria-hidden="true"></div>
+}
+
+<div class="app-body">
+  <aside
+    id="app-sidebar"
+    class="sidebar"
+    [class.sidebar-open]="sidebarOpen()"
+    [attr.aria-hidden]="!sidebarOpen() ? 'true' : null">
     <app-criteria-manager />
-    <hr />
+    <div class="sidebar-divider"></div>
     <app-item-manager />
-  </div>
-  <div class="content">
+  </aside>
+
+  <main class="content" (click)="closeSidebar()">
     <app-comparison-matrix />
-  </div>
-</main>
+  </main>
+</div>
 
 <app-reset-dialog />

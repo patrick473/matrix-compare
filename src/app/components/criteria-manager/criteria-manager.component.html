@@ -18,9 +18,9 @@
           <option value="number">Number</option>
           <option value="boolean">Boolean</option>
         </select>
-        <button (click)="move(i, i - 1)" [disabled]="i === 0" title="Move up">▲</button>
-        <button (click)="move(i, i + 1)" [disabled]="i === criteria().length - 1" title="Move down">▼</button>
-        <button class="delete-btn" (click)="delete(c.id)" title="Delete">✕</button>
+        <button class="icon-btn" (click)="move(i, i - 1)" [disabled]="i === 0" title="Move up" aria-label="Move up">▲</button>
+        <button class="icon-btn" (click)="move(i, i + 1)" [disabled]="i === criteria().length - 1" title="Move down" aria-label="Move down">▼</button>
+        <button class="icon-btn delete-btn" (click)="delete(c.id)" title="Delete" aria-label="Delete criterion">✕</button>
       </li>
     }
     @empty {
